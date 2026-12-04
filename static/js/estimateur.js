@@ -520,7 +520,12 @@
   /* ---------------------------------------------------------------------------
    * 4. Rendu
    * ------------------------------------------------------------------------- */
+  var hasRendered = false;
+
   function render() {
+    var isFirstRender = !hasRendered;
+    hasRendered = true;
+
     clear(root);
     root.appendChild(buildProgress());
     var body = el("div", { class: "est-body" });
@@ -528,9 +533,55 @@
     else if (state.step === 1) body.appendChild(renderDetailsStep());
     else if (state.step === 2) body.appendChild(renderContactStep());
     root.appendChild(body);
-    // focus sur le premier champ interactif pour l'accessibilité
-    var first = body.querySelector("button, input, textarea, [tabindex]");
-    if (first && state.step > 0) first.focus();
+
+    /* Changement d'étape : le bouton cliqué vient d'être détruit, on place
+       donc le focus explicitement (RGAA 12.8). Sur le titre de l'étape (qui
+       annonce « Étape N sur 3 »), ou, à l'étape 1, sur la carte déjà choisie.
+       Rien au premier affichage : on ne vole pas le focus au chargement. */
+    if (isFirstRender) return;
+    if (state.step === 0) {
+      var card =
+        body.querySelector('.est-type-card[aria-pressed="true"]') ||
+        body.querySelector(".est-type-card");
+      if (card) card.focus();
+      return;
+    }
+    var heading = body.querySelector(".est-legend");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus();
+    }
+  }
+
+  /* Préfixe restitué aux lecteurs d'écran : la barre de progression visuelle
+     est masquée (aria-hidden), l'étape courante est donc portée par le titre. */
+  function stepPrefix(n) {
+    return el("span", { class: "visually-hidden" }, [
+      "Étape " + n + " sur " + TOTAL_STEPS + " : ",
+    ]);
+  }
+
+  /* Astérisque visuel + mention « obligatoire » pour les lecteurs d'écran. */
+  function requiredMark() {
+    return el("span", {}, [
+      el("span", { class: "est-req", "aria-hidden": "true" }, [" *"]),
+      el("span", { class: "visually-hidden" }, [" (obligatoire)"]),
+    ]);
+  }
+
+  function requiredNote() {
+    return el("p", { class: "est-hint est-req-note" }, [
+      "Les champs marqués d'un astérisque (",
+      el("span", { class: "est-req", "aria-hidden": "true" }, ["*"]),
+      el("span", { class: "visually-hidden" }, ["astérisque"]),
+      ") sont obligatoires.",
+    ]);
+  }
+
+  /* Zone d'erreur : role="alert" et toujours présente dans le DOM (vide =
+     sans hauteur), pour que l'insertion du message soit bien annoncée. */
+  function errorBox() {
+    return el("div", { class: "est-error", id: "est-error", role: "alert" });
   }
 
   function buildProgress() {
@@ -557,7 +608,10 @@
   /* --- Étape 0 : type de projet --- */
   function renderTypeStep() {
     var wrap = el("fieldset", { class: "est-step" }, [
-      el("legend", { class: "est-legend" }, ["Quel est votre projet ?"]),
+      el("legend", { class: "est-legend" }, [
+        stepPrefix(1),
+        "Quel est votre projet ?",
+      ]),
       el("p", { class: "est-hint" }, [
         "Sélectionnez la catégorie la plus proche — vous préciserez ensuite.",
       ]),
@@ -596,7 +650,10 @@
     var typeLabel = typeMeta(state.type).label;
     var wrap = el("div", { class: "est-step" }, [
       el("div", { class: "est-step-head" }, [
-        el("h3", { class: "est-legend" }, ["Votre projet : " + typeLabel]),
+        el("h3", { class: "est-legend" }, [
+          stepPrefix(2),
+          "Votre projet : " + typeLabel,
+        ]),
         el(
           "button",
           {
@@ -607,9 +664,14 @@
               render();
             },
           },
-          ["← changer"],
+          [
+            el("span", { "aria-hidden": "true" }, ["← "]),
+            "changer",
+            el("span", { class: "visually-hidden" }, [" de type de projet"]),
+          ],
         ),
       ]),
+      requiredNote(),
     ]);
 
     qs.forEach(function (q) {
@@ -624,11 +686,9 @@
           isAutre
             ? "Décrivez votre projet ou votre besoin"
             : "Décrivez votre projet en quelques lignes",
-          isAutre
-            ? el("span", { class: "est-req", title: "Requis" }, [" *"])
-            : null,
+          isAutre ? requiredMark() : null,
         ]),
-        el("span", { class: "est-hint" }, [
+        el("span", { class: "est-hint", id: "est-desc-hint" }, [
           isAutre
             ? "Quelques phrases suffisent : ce que vous voulez faire, pour qui, et ce qui existe déjà. On s'occupe de la traduction technique."
             : "Optionnel, mais ça affine nettement l'estimation.",
@@ -637,6 +697,8 @@
           id: "est-desc",
           class: "est-textarea",
           rows: "4",
+          "aria-describedby": "est-desc-hint",
+          "aria-required": isAutre ? "true" : null,
           placeholder: isAutre
             ? "Par exemple : « Je voudrais un outil pour… aujourd'hui on fait ça avec… »"
             : "Contexte, objectifs, contraintes, délais souhaités…",
@@ -650,9 +712,7 @@
     if (state.description)
       wrap.querySelector("#est-desc").value = state.description;
 
-    wrap.appendChild(
-      el("div", { class: "est-error", id: "est-error", "aria-live": "polite" }),
-    );
+    wrap.appendChild(errorBox());
     wrap.appendChild(
       navButtons(
         function () {
@@ -674,14 +734,17 @@
   function renderQuestion(q) {
     var field = el("div", { class: "est-field", "data-qid": q.id });
     field.appendChild(
-      el("span", { class: "est-q-label" }, [
+      el("span", { class: "est-q-label", id: "est-q-" + q.id + "-label" }, [
         decode(q.label),
-        q.required
-          ? el("span", { class: "est-req", title: "Requis" }, [" *"])
-          : null,
+        q.required ? requiredMark() : null,
       ]),
     );
-    if (q.help) field.appendChild(el("span", { class: "est-hint" }, [q.help]));
+    if (q.help)
+      field.appendChild(
+        el("span", { class: "est-hint", id: "est-q-" + q.id + "-hint" }, [
+          q.help,
+        ]),
+      );
 
     if (q.type === "bool") {
       field.appendChild(
@@ -708,12 +771,17 @@
         : state.answers[q.id] === o.value;
     });
     if (needsInput) {
+      var precisionId = "est-q-" + q.id + "-precision";
       field.appendChild(
         el("div", { class: "est-precision" }, [
+          el("label", { class: "est-hint", for: precisionId }, [
+            "Précisez (facultatif)",
+          ]),
           el("input", {
+            id: precisionId,
             class: "est-input",
             type: "text",
-            placeholder: "Dites-nous en quelques mots (facultatif)",
+            placeholder: "Dites-nous en quelques mots",
             value: state.answers[q.id + "_precision"] || "",
             oninput: function (e) {
               state.answers[q.id + "_precision"] = e.target.value;
@@ -725,13 +793,17 @@
     return field;
   }
 
+  /* Choix sous forme de boutons bascule (aria-pressed) dans un groupe nommé
+     par le libellé de la question. Les anciens role="radio"/"checkbox"
+     promettaient une navigation aux flèches qui n'existait pas (RGAA 7.1). */
   function renderChoices(q, options, multi) {
     var group = el("div", {
       class: "est-choices",
-      role: multi ? "group" : "radiogroup",
-      "aria-label": decode(q.label),
+      role: "group",
+      "aria-labelledby": "est-q-" + q.id + "-label",
+      "aria-describedby": q.help ? "est-q-" + q.id + "-hint" : null,
     });
-    options.forEach(function (opt) {
+    options.forEach(function (opt, index) {
       var active = multi
         ? Array.isArray(state.answers[q.id]) &&
           state.answers[q.id].indexOf(opt.value) !== -1
@@ -741,8 +813,7 @@
         {
           type: "button",
           class: "est-chip" + (active ? " is-active" : ""),
-          role: multi ? "checkbox" : "radio",
-          "aria-checked": active ? "true" : "false",
+          "aria-pressed": active ? "true" : "false",
           onclick: function () {
             if (multi) {
               var arr = Array.isArray(state.answers[q.id])
@@ -766,6 +837,10 @@
             var parent = chip.closest(".est-field");
             var fresh = renderQuestion(q);
             parent.parentNode.replaceChild(fresh, parent);
+            /* Le bouton cliqué a été remplacé : on rend le focus à son
+               équivalent, qui annonce alors son nouvel état (RGAA 12.8). */
+            var same = fresh.querySelectorAll(".est-chip")[index];
+            if (same) same.focus();
             clearError();
           },
         },
@@ -779,10 +854,11 @@
   /* --- Étape 2 : coordonnées --- */
   function renderContactStep() {
     var wrap = el("div", { class: "est-step" }, [
-      el("h3", { class: "est-legend" }, ["Vos coordonnées"]),
+      el("h3", { class: "est-legend" }, [stepPrefix(3), "Vos coordonnées"]),
       el("p", { class: "est-hint" }, [
         "Nous vous envoyons votre estimation détaillée et vous recontactons sous 24 h ouvrées. Aucune donnée n'est revendue.",
       ]),
+      requiredNote(),
     ]);
     var grid = el("div", { class: "est-contact-grid" });
     grid.appendChild(textField("first_name", "Prénom", "text", true));
@@ -803,9 +879,11 @@
         el("input", {
           type: "checkbox",
           id: consentId,
+          "aria-required": "true",
           checked: state.consent ? "checked" : null,
           onchange: function (e) {
             state.consent = e.target.checked;
+            e.target.removeAttribute("aria-invalid");
             clearError();
           },
         }),
@@ -818,16 +896,17 @@
               target: "_blank",
               rel: "noopener",
             },
-            ["Politique de confidentialité"],
+            [
+              "Politique de confidentialité",
+              el("span", { class: "visually-hidden" }, [" (nouvelle fenêtre)"]),
+            ],
           ),
           ".",
         ]),
       ]),
     );
 
-    wrap.appendChild(
-      el("div", { class: "est-error", id: "est-error", "aria-live": "polite" }),
-    );
+    wrap.appendChild(errorBox());
     wrap.appendChild(
       navButtons(
         function () {
@@ -846,12 +925,13 @@
     return el("div", { class: "est-field" }, [
       el("label", { class: "est-q-label", for: inputId }, [
         label,
-        required ? el("span", { class: "est-req" }, [" *"]) : null,
+        required ? requiredMark() : null,
       ]),
       el("input", {
         id: inputId,
         class: "est-input",
         type: type,
+        "aria-required": required ? "true" : null,
         value: state.contact[id] || "",
         autocomplete:
           id === "first_name"
@@ -864,9 +944,12 @@
                   ? "tel"
                   : id === "company"
                     ? "organization"
-                    : "off",
+                    : id === "role"
+                      ? "organization-title"
+                      : "off",
         oninput: function (e) {
           state.contact[id] = e.target.value;
+          e.target.removeAttribute("aria-invalid");
           clearError();
         },
       }),
@@ -878,7 +961,11 @@
       el(
         "button",
         { type: "button", class: "est-btn est-btn-ghost", onclick: onBack },
-        ["← Retour"],
+        [
+          el("span", { "aria-hidden": "true" }, ["← "]),
+          "Retour",
+          el("span", { class: "visually-hidden" }, [" à l'étape précédente"]),
+        ],
       ),
       el(
         "button",
@@ -914,8 +1001,12 @@
           a == null || a === "" || (Array.isArray(a) && a.length === 0);
         if (empty) {
           showError("Merci de répondre à : « " + decode(q.label) + " »");
+          /* Focus sur le premier choix de la question : le lecteur d'écran
+             annonce le groupe concerné, et la page défile jusqu'à lui. */
           var node = root.querySelector('[data-qid="' + q.id + '"]');
-          if (node)
+          var firstChip = node && node.querySelector(".est-chip");
+          if (firstChip) firstChip.focus();
+          else if (node)
             node.scrollIntoView({ behavior: "smooth", block: "center" });
           return false;
         }
@@ -924,17 +1015,33 @@
     return true;
   }
 
+  /* Renvoie { msg, field } (id du champ fautif) ou null. */
   function validateContact() {
     var c = state.contact;
-    if (!c.first_name.trim() || !c.last_name.trim())
-      return "Merci d'indiquer votre prénom et votre nom.";
-    if (!isEmail(c.email)) return "L'adresse email ne semble pas valide.";
+    if (!c.first_name.trim())
+      return { msg: "Merci d'indiquer votre prénom.", field: "est-first_name" };
+    if (!c.last_name.trim())
+      return { msg: "Merci d'indiquer votre nom.", field: "est-last_name" };
+    if (!isEmail(c.email))
+      return {
+        msg: "L'adresse email ne semble pas valide (format attendu : prenom.nom@exemple.fr).",
+        field: "est-email",
+      };
     if (!isPhone(c.phone))
-      return "Le numéro de téléphone ne semble pas valide.";
+      return {
+        msg: "Le numéro de téléphone ne semble pas valide (8 chiffres au moins, ex. 06 12 34 56 78).",
+        field: "est-phone",
+      };
     if (!c.company.trim())
-      return "Merci d'indiquer votre entreprise ou organisation.";
+      return {
+        msg: "Merci d'indiquer votre entreprise ou organisation.",
+        field: "est-company",
+      };
     if (!state.consent)
-      return "Merci d'accepter d'être recontacté pour recevoir votre estimation.";
+      return {
+        msg: "Merci d'accepter d'être recontacté pour recevoir votre estimation.",
+        field: "est-consent",
+      };
     return null;
   }
 
@@ -1019,7 +1126,14 @@
   function submit() {
     var err = validateContact();
     if (err) {
-      showError(err);
+      showError(err.msg);
+      /* Champ fautif signalé (aria-invalid) et focalisé (RGAA 11.10). */
+      var input = root.querySelector("#" + err.field);
+      if (input) {
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", "est-error");
+        input.focus();
+      }
       return;
     }
     clearError();
@@ -1053,6 +1167,12 @@
     if (!btn) return;
     btn.disabled = on;
     btn.textContent = on ? "Calcul en cours…" : "Obtenir mon estimation";
+    /* Le texte du bouton désactivé n'est pas annoncé : message dans la
+       région de statut #est-status (devis-en-ligne/list.html), placée hors
+       de #estimateur pour survivre aux re-rendus. */
+    var status = document.getElementById("est-status");
+    if (status)
+      status.textContent = on ? "Calcul de votre estimation en cours…" : "";
   }
 
   /* --- reCAPTCHA v3 (optionnel) --- */
@@ -1109,11 +1229,9 @@
   function showResult(data) {
     clear(root);
     data = data || {};
-    var card = el("div", {
-      class: "est-result",
-      role: "status",
-      "aria-live": "polite",
-    });
+    /* Pas de région live sur toute la carte (annonce verbeuse et peu
+       fiable) : le focus est placé sur son titre à la fin de la fonction. */
+    var card = el("div", { class: "est-result" });
 
     var hasRange = data.range && data.range.low != null;
     var hasRecurring = data.recurring && data.recurring.low != null;
@@ -1135,7 +1253,7 @@
       );
     } else {
       card.appendChild(
-        el("div", { class: "est-result-badge" }, [
+        el("h3", { class: "est-result-badge" }, [
           "Votre estimation indicative",
         ]),
       );
@@ -1238,14 +1356,21 @@
     );
 
     root.appendChild(card);
-    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    /* Le bouton d'envoi a disparu avec clear(root) : focus sur le titre du
+       résultat, qui est ainsi lu et amené à l'écran (RGAA 12.8). */
+    var resultTitle = card.querySelector("h3");
+    if (resultTitle) {
+      resultTitle.setAttribute("tabindex", "-1");
+      resultTitle.focus();
+    } else {
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function showNetworkError() {
     clearError();
     var box =
-      root.querySelector("#est-error") ||
-      root.appendChild(el("div", { class: "est-error", id: "est-error" }));
+      root.querySelector("#est-error") || root.appendChild(errorBox());
     box.classList.add("is-visible");
     clear(box);
     box.appendChild(

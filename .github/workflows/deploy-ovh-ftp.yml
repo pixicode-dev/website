@@ -30,7 +30,8 @@ jobs:
         with:
           node-version: 20
       - name: Install sync deps
-        run: npm i node-fetch@3 critical postcss postcss-cli autoprefixer @fullhuman/postcss-purgecss jquery popper.js
+        # sharp : conversion WebP des images Strapi (tools/strapi-to-hugo.mjs)
+        run: npm i node-fetch@3 sharp critical postcss postcss-cli autoprefixer @fullhuman/postcss-purgecss jquery popper.js
 
       # L'historique des slugs vit sur la branche dédiée `slug-history` :
       # main est protégée (PR obligatoire), le CI ne peut pas y pousser.

@@ -110,10 +110,32 @@ details:focus-visible,
 /* Sections à fond sombre : anneau blanc (6,79:1 sur #1d5d9b). */
 .faq-section,
 .portfolio-section,
+.team-section,
 .cookie-banner,
 .site-counter,
 .estimation-cta {
   --clr-focus: #ffffff;
+}
+
+/* ----------------------------------------------------------------------
+   3 bis. Liens dans un bloc de texte (RGAA 10.6 / WCAG 1.4.1)
+   Le bleu des liens (#1d5d9b) ne contraste qu'à 1,7:1 avec le texte qui
+   l'entoure (#33374d) : la couleur seule ne suffit pas à repérer un lien au
+   milieu d'un paragraphe, d'où le soulignement. Les liens isolés (menus,
+   listes de liens, boutons, titres de cartes) ne sont pas concernés.
+   ---------------------------------------------------------------------- */
+
+main p a:not(.btn-pixi),
+main label a,
+main blockquote a,
+main td a,
+main dd a,
+.post-content li a,
+.legal-content li a,
+.landing-text li a,
+.faq-body li a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* ----------------------------------------------------------------------
@@ -129,4 +151,763 @@ details:focus-visible,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ======================================================================
+   5. PANNEAU « PARAMÈTRES D'ACCESSIBILITÉ »
+   Partial : themes/roxo-hugo-pixicode/layouts/partials/a11y-panel.html
+   Script  : themes/roxo-hugo-pixicode/assets/js/a11y-panel.js
+   Toutes les classes commencent par `a11y-` : elles sont protégées de
+   PurgeCSS par le motif greedy /a11y-/ de postcss.config.mjs (les classes
+   posées en JS sur <html> n'apparaissent jamais dans hugo_stats.json).
+   ====================================================================== */
+
+/* --- Bouton flottant --------------------------------------------------- */
+
+.a11y-toggle {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  /* Au-dessus de la navbar fixe (1000), sous le bandeau cookies (9999). */
+  z-index: 1020;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background-color: var(--clr-blue-dark);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.a11y-toggle[hidden] {
+  display: none;
+}
+
+.a11y-toggle:hover {
+  background-color: #164a7c;
+  transform: scale(1.06);
+}
+
+/* Anneau bicolore (blanc + noir) : visible sur les sections claires comme
+   sur les sections bleues. L'outline transparent reste dessiné par le
+   navigateur en mode « contraste élevé » de Windows, où les ombres
+   disparaissent. */
+.a11y-toggle:focus-visible {
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px #000;
+  border-radius: 50%;
+}
+
+.a11y-toggle svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* --- Boîte de dialogue ------------------------------------------------- */
+
+/* Pas de `display` ici : la feuille du navigateur masque le <dialog>
+   fermé avec `dialog:not([open]) { display: none }`. */
+.a11y-dialog {
+  position: fixed;
+  inset: auto auto 84px 16px;
+  /* Pas de min()/max() : LibSass (transpileur de Hugo) les rejette quand les
+     unités diffèrent. */
+  width: calc(100vw - 32px);
+  max-width: 400px;
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 12px;
+  background-color: #fff;
+  color: #000;
+  box-shadow: 0 20px 50px rgba(0, 17, 62, 0.35);
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Voile léger : l'effet des réglages reste visible derrière le panneau. */
+.a11y-dialog::backdrop {
+  background-color: rgba(0, 17, 62, 0.15);
+}
+
+@media (max-width: 575.98px) {
+  .a11y-dialog {
+    inset: auto 8px 8px 8px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+}
+
+.a11y-dialog-inner {
+  padding: 18px 20px 20px;
+}
+
+.a11y-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.a11y-dialog-title {
+  margin: 8px 0 0;
+  font-family: var(--ff-heading);
+  font-size: 1.35rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  color: var(--clr-blue-dark);
+}
+
+.a11y-dialog-intro {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.a11y-close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -10px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #000;
+  cursor: pointer;
+}
+
+.a11y-close:hover {
+  background-color: var(--clr-gray-light);
+}
+
+.a11y-close:focus-visible {
+  border-radius: 50%;
+}
+
+.a11y-close svg {
+  width: 22px;
+  height: 22px;
+}
+
+.a11y-fieldset {
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.a11y-legend {
+  float: none;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+  color: #000;
+}
+
+/* Taille du texte : boutons radio natifs, présentés en trois cases. */
+.a11y-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.a11y-size {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 6px;
+  border: 2px solid #767676;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.a11y-size-sample {
+  font-family: var(--ff-heading);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+.a11y-size-name {
+  font-size: 0.85rem;
+}
+
+.a11y-size input,
+.a11y-check {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--clr-blue-dark);
+  cursor: pointer;
+}
+
+/* Options d'affichage : cases à cocher natives + description liée par
+   aria-describedby (le libellé reste court pour les lecteurs d'écran). */
+.a11y-options {
+  display: grid;
+  gap: 6px;
+}
+
+.a11y-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: start;
+  padding: 8px 12px;
+  border: 2px solid #767676;
+  border-radius: 8px;
+}
+
+.a11y-option .a11y-check {
+  margin-top: 2px;
+}
+
+.a11y-option-label {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.a11y-option-desc {
+  grid-column: 2;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #333;
+}
+
+/* État sélectionné : bordure et fond renforcés (la case native reste
+   l'indicateur de référence, y compris en mode contraste forcé). */
+.a11y-size:has(input:checked),
+.a11y-option:has(.a11y-check:checked) {
+  border-color: var(--clr-blue-dark);
+  background-color: #eaf2fb;
+}
+
+.a11y-size:has(input:focus-visible),
+.a11y-option:has(.a11y-check:focus-visible) {
+  outline: 3px solid var(--clr-blue-dark);
+  outline-offset: 2px;
+}
+
+.a11y-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.a11y-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid var(--clr-blue-dark);
+  border-radius: 4px;
+  font-family: var(--ff-body);
+  font-size: 0.95rem;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.a11y-btn-primary {
+  background-color: var(--clr-blue-dark);
+  color: #fff;
+}
+
+.a11y-btn-primary:hover {
+  background-color: #164a7c;
+}
+
+.a11y-btn-secondary {
+  background-color: #fff;
+  color: var(--clr-blue-dark);
+}
+
+.a11y-btn-secondary:hover {
+  background-color: #eaf2fb;
+}
+
+.a11y-tip {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.a11y-tip kbd {
+  padding: 1px 5px;
+  border: 1px solid #767676;
+  border-radius: 3px;
+  background-color: var(--clr-gray-light);
+  color: #000;
+  font-family: inherit;
+  font-size: 0.8rem;
+}
+
+/* Lien du pied de page (footer.html) : présenté comme les liens légaux
+   voisins (.footer-legal-inline a), mais c'est un bouton (il ouvre une
+   boîte de dialogue, il ne mène nulle part). */
+.a11y-footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--clr-blue-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.a11y-footer-link[hidden] {
+  display: none;
+}
+
+.a11y-footer-link:hover {
+  text-decoration: underline;
+}
+
+@media print {
+  .a11y-toggle,
+  .a11y-dialog,
+  .a11y-footer-link {
+    display: none !important;
+  }
+}
+
+/* ======================================================================
+   6. MODES D'AFFICHAGE (classes posées sur <html> par le panneau)
+   Les classes sont appliquées avant le premier rendu par un script en
+   ligne dans head.html : pas de flash à l'arrivée sur une page.
+   ====================================================================== */
+
+/* --- Taille du texte ----------------------------------------------------
+   Le multiplicateur agit sur trois leviers :
+   - la taille racine (tout ce qui est en rem / em : Bootstrap, custom.scss) ;
+   - les variables --fs-* de custom.scss, calculées avec var(--a11y-scale) ;
+   - les tailles en px du thème sur les éléments nus (p, h1…h6), reprises
+     ici avec :where() pour ne pas écraser les classes plus précises. */
+
+html.a11y-text-115 {
+  --a11y-scale: 1.15;
+  font-size: 115%;
+}
+
+html.a11y-text-130 {
+  --a11y-scale: 1.3;
+  font-size: 130%;
+}
+
+:where(html.a11y-text-115, html.a11y-text-130) p {
+  font-size: calc(16px * var(--a11y-scale));
+}
+
+:where(html.a11y-text-115, html.a11y-text-130) h4 {
+  font-size: calc(25px * var(--a11y-scale));
+}
+
+:where(html.a11y-text-115, html.a11y-text-130) h5 {
+  font-size: calc(18px * var(--a11y-scale));
+}
+
+:where(html.a11y-text-115, html.a11y-text-130) h6 {
+  font-size: calc(15px * var(--a11y-scale));
+}
+
+/* --- Mise en page quand le texte prend plus de place ----------------------
+   Texte agrandi, texte espacé et police très lisible (Verdana est large)
+   allongent tous les libellés. Sans adaptation, le menu passait sur deux
+   lignes dans une barre figée à 80 px : il débordait au-dessus de l'écran
+   et recouvrait le haut des pages. On rend donc de la largeur au contenu,
+   et le menu passe en burger quand la place manque, comme le ferait le zoom
+   du navigateur. Seuils mesurés page par page (largeur exacte du menu). */
+
+/* 1. Marges latérales : --site-margin (100 px dès 1400 px, 200 px dès
+      1900 px) est supprimé et le conteneur Bootstrap élargi. */
+html.a11y-text-115,
+html.a11y-text-130,
+html.a11y-spacing,
+html.a11y-font {
+  --site-margin: 0px;
+}
+
+@media (min-width: 992px) {
+  :is(html.a11y-text-115, html.a11y-text-130, html.a11y-spacing, html.a11y-font) .container {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1440px) {
+  :is(html.a11y-text-115, html.a11y-spacing, html.a11y-font) .container {
+    max-width: 1320px;
+  }
+
+  html.a11y-text-130 .container {
+    max-width: 1440px;
+  }
+}
+
+/* 2. Menu sur une ligne : libellés insécables, espacements resserrés, hauteur
+      souple (custom.scss la fige à 80 px sur ordinateur). */
+@media (min-width: 992px) {
+  :is(html.a11y-text-115, html.a11y-text-130, html.a11y-spacing, html.a11y-font) .site-navigation {
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  :is(html.a11y-text-115, html.a11y-text-130, html.a11y-spacing, html.a11y-font) .site-navigation .nav-item .nav-link {
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  :is(html.a11y-text-115, html.a11y-text-130, html.a11y-spacing, html.a11y-font) .site-navigation .nav-item:last-child {
+    margin-left: 8px;
+  }
+}
+
+/* 3. Menu burger quand la largeur ne suffit pas. Les styles du bouton
+      burger du thème valent à toutes les largeurs ; seul Bootstrap le
+      masque dès 992 px (.navbar-expand-lg). */
+@mixin a11y-burger-menu {
+  .site-navigation > .container {
+    flex-wrap: wrap;
+  }
+
+  .site-navigation .navbar-toggler {
+    display: block;
+  }
+
+  .site-navigation .navbar-collapse {
+    flex-basis: 100%;
+  }
+
+  .site-navigation .navbar-collapse:not(.show) {
+    display: none !important;
+  }
+
+  .site-navigation .navbar-nav {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    /* .ml-auto (margin-left: auto !important) collait la colonne à droite */
+    margin-left: 0 !important;
+    padding: 10px 0;
+  }
+
+  .site-navigation .nav-item {
+    text-align: center;
+  }
+
+  .site-navigation .nav-item:last-child {
+    margin-left: 0;
+  }
+}
+
+/* Texte normal + police lisible seule */
+@media (min-width: 992px) and (max-width: 1059.98px) {
+  html.a11y-font:not(.a11y-spacing):not(.a11y-text-115):not(.a11y-text-130) {
+    @include a11y-burger-menu;
+  }
+}
+
+/* Texte normal + espacement (l'espacement des lettres élargit beaucoup les
+   libellés en majuscules), avec ou sans police lisible */
+@media (min-width: 992px) and (max-width: 1179.98px) {
+  html.a11y-spacing:not(.a11y-text-115):not(.a11y-text-130) {
+    @include a11y-burger-menu;
+  }
+}
+
+/* Grande taille seule */
+@media (min-width: 992px) and (max-width: 1099.98px) {
+  html.a11y-text-115:not(.a11y-spacing):not(.a11y-font) {
+    @include a11y-burger-menu;
+  }
+}
+
+/* Grande taille + espacement et/ou police lisible */
+@media (min-width: 992px) and (max-width: 1259.98px) {
+  html.a11y-text-115:is(.a11y-spacing, .a11y-font) {
+    @include a11y-burger-menu;
+  }
+}
+
+/* Très grande taille seule */
+@media (min-width: 992px) and (max-width: 1179.98px) {
+  html.a11y-text-130:not(.a11y-spacing):not(.a11y-font) {
+    @include a11y-burger-menu;
+  }
+}
+
+/* Très grande taille + espacement et/ou police lisible */
+@media (min-width: 992px) and (max-width: 1379.98px) {
+  html.a11y-text-130:is(.a11y-spacing, .a11y-font) {
+    @include a11y-burger-menu;
+  }
+}
+
+/* 4. Accueil : le bloc d'accroche est centré verticalement dans un hero de
+      900 px de haut ; en grandissant, il remontait sous le menu. Il démarre
+      désormais sous le menu. */
+@media (min-width: 992px) {
+  :is(html.a11y-text-115, html.a11y-text-130, html.a11y-spacing, html.a11y-font) .site-hero {
+    align-items: flex-start;
+    padding-top: calc(10vh + 130px);
+  }
+}
+
+/* --- Espacement du texte (valeurs du critère WCAG 1.4.12) --------------- */
+
+html.a11y-spacing :is(p, li, dd, dt, blockquote, figcaption, label, legend, td, th, a, button, input, textarea, select, small) {
+  line-height: 1.8 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+html.a11y-spacing :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.5 !important;
+  letter-spacing: 0.06em !important;
+  word-spacing: 0.16em !important;
+}
+
+html.a11y-spacing p {
+  margin-bottom: 1.5em;
+}
+
+/* --- Police très lisible ----------------------------------------------------
+   Polices système (aucun téléchargement) aux formes de lettres bien
+   différenciées : Verdana sur Windows / macOS, police sans empattement du
+   système ailleurs. */
+
+html.a11y-font body,
+html.a11y-font body *:not(code):not(pre):not(kbd):not(samp) {
+  font-family: Verdana, "Segoe UI", Tahoma, Geneva, Arial, sans-serif !important;
+}
+
+/* --- Liens soulignés ------------------------------------------------------ */
+
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 0.18em;
+}
+
+/* --- Animations arrêtées --------------------------------------------------
+   Même effet que prefers-reduced-motion ; le défilement automatique du
+   carrousel de témoignages est en plus stoppé par testimonials.html. */
+
+html.a11y-motion *,
+html.a11y-motion *::before,
+html.a11y-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* --- Contraste renforcé ---------------------------------------------------
+   Le site vise déjà 4,5:1 (WCAG AA). Ce mode vise le niveau AAA (7:1) et
+   au-delà :
+   - bleu de marque assombri (11,6:1 sur blanc au lieu de 6,8:1) : boutons,
+     titres, liens et sections bleues y gagnent tous ;
+   - textes en noir pur sur fond clair, en blanc pur sur fond sombre ;
+   - liens soulignés, bordures nettes autour des boutons, cartes et champs
+     (à la place des ombres légères), anneau de focus épaissi ;
+   - illustrations de fond et effets décoratifs retirés. */
+
+html.a11y-contrast {
+  --clr-blue-dark: #0b3a66;
+  --clr-gray-dark: #3a3a3c;
+  --clr-yellow-text: #5c4a00;
+  --clr-focus: #000000;
+}
+
+html.a11y-contrast body {
+  color: #000;
+}
+
+/* 1. Textes sur fond clair : noir pur. Liste limitée aux éléments de texte
+      (pas de span, a ou button, qui portent souvent leur propre fond). */
+html.a11y-contrast :is(
+  p, li, dd, dt, td, th, label, legend, figcaption, blockquote, small, time,
+  h1, h2, h3, h4, h5, h6,
+  .text-muted,
+  .widget-list a,
+  .search-input,
+  .breadcrumb-trail a,
+  .breadcrumb-trail span
+) {
+  color: #000 !important;
+}
+
+/* 2. Sections et cartes à fond sombre : blanc pur (déclaré après la règle
+      précédente, à spécificité supérieure). */
+html.a11y-contrast :is(
+  .faq-section,
+  .portfolio-section,
+  .team-section,
+  .pricing-section,
+  .estimation-cta,
+  .site-counter,
+  .bg-blue-dark,
+  .cookie-banner,
+  .variant-1,
+  .news-card,
+  .portfolio-card,
+  .project-overlay
+) :is(p, li, dd, dt, td, th, label, legend, small, time, h1, h2, h3, h4, h5, h6, span:not([class*="btn"]), a:not([class*="btn"])) {
+  color: #fff !important;
+}
+
+/* En-têtes de tableau des landings (fond bleu). Règle à part : un sélecteur
+   à deux classes dans la liste ci-dessus relèverait la spécificité de toute
+   la règle, qui écraserait alors la suivante. */
+html.a11y-contrast .landing-text thead :is(th, td) {
+  color: #fff !important;
+}
+
+/* Cartes blanches posées DANS une section sombre (équipe, tarifs) : retour
+   au noir. Même spécificité que la règle « blanc » ci-dessus (garder des
+   sélecteurs à UNE classe dans les deux listes), déclarée après : elle
+   l'emporte. */
+html.a11y-contrast :is(.team-card, .pricing-card-style, .service-card, .pricing-notice) :is(p, li, dd, dt, td, th, label, legend, small, time, h1, h2, h3, h4, h5, h6, span:not([class*="btn"]), a:not([class*="btn"])) {
+  color: #000 !important;
+}
+
+/* Fonds sombres : le bleu de marque assombri, y compris là où il est écrit
+   en dur (cartes de blog, voiles des cartes projet). */
+html.a11y-contrast :is(.variant-1, .badge-type.project) {
+  background-color: var(--clr-blue-dark) !important;
+}
+
+html.a11y-contrast :is(.card-overlay, .project-overlay) {
+  background: rgba(11, 58, 102, 0.96) !important;
+}
+
+/* Cartes d'actualité : dégradé nettement plus dense sous le texte (placé en
+   bas de carte), l'image reste visible en haut. */
+html.a11y-contrast .news-content {
+  background: linear-gradient(to top, rgba(11, 58, 102, 0.97) 55%, rgba(11, 58, 102, 0.35) 100%) !important;
+}
+
+html.a11y-contrast #estimateur {
+  --est-primary: #0b3a66;
+  --est-muted: #222;
+  --est-line: #767676;
+  --est-field-border: #000;
+}
+
+html.a11y-contrast ::placeholder {
+  color: #333 !important;
+  opacity: 1;
+}
+
+/* 3. Opacités et effets : pleine opacité, ni ombres portées de texte. */
+html.a11y-contrast :is(.opacity-75, .opacity-50) {
+  opacity: 1 !important;
+}
+
+html.a11y-contrast .faq-body {
+  color: #fff !important;
+}
+
+html.a11y-contrast * {
+  text-shadow: none !important;
+}
+
+/* 4. Liens : soulignés dans le contenu et le pied de page. */
+html.a11y-contrast :is(main, .site-footer) a:not([class*="btn"]):not(.icon-circle):not(.project-cover-link) {
+  text-decoration: underline !important;
+  text-underline-offset: 0.18em;
+}
+
+/* 5. Bordures nettes à la place des ombres : boutons (couleur du texte du
+      bouton), cartes, champs de formulaire. */
+html.a11y-contrast :is(
+  .btn-pixi,
+  .btn-cta,
+  .btn-contact,
+  .btn-approach,
+  .btn-portfolio,
+  .btn-news,
+  .btn-filter,
+  .btn-page,
+  .tag-btn,
+  .btn-cookie,
+  .est-btn,
+  .est-chip,
+  .est-type-card
+) {
+  border: 2px solid currentColor !important;
+  box-shadow: none !important;
+}
+
+html.a11y-contrast :is(
+  .service-card,
+  .benefit-card,
+  .approach-card,
+  .blog-card,
+  .team-card,
+  .contact-form-card,
+  .contact-text-box,
+  .est-why-card,
+  .est-widget,
+  .pricing-card-style,
+  .testimonial-logo-box,
+  .landing-essentiel-text
+) {
+  border: 2px solid #000 !important;
+  box-shadow: none !important;
+}
+
+html.a11y-contrast :is(input, select, textarea, .form-control, .pixi-input) {
+  border: 2px solid #000 !important;
+}
+
+/* 6. Anneau de focus épaissi (sa couleur suit --clr-focus : noir sur fond
+      clair, blanc sur les sections sombres). */
+html.a11y-contrast :focus-visible {
+  outline-width: 4px !important;
+  outline-offset: 3px !important;
+}
+
+/* 7. Illustrations de fond : masquées sans modifier la mise en page. */
+html.a11y-contrast :is(
+  .hero-bg-img,
+  .page-header2-bg,
+  .page-header-bg,
+  .bg-hashtag,
+  .bg-hashtag-big,
+  .big-t-letter,
+  .about-decor-img
+) {
+  visibility: hidden !important;
+}
+
+/* Fonds dégradés derrière du texte : couleur unie. */
+html.a11y-contrast .landing-alt {
+  background: #fff !important;
 }

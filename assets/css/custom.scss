@@ -15,12 +15,14 @@
   --ff-heading: "Josefin Sans", sans-serif;
   --ff-body: "Montserrat", sans-serif;
 
-  /* --- Font Sizes --- */
-  --fs-grand-titre: 34px;
-  --fs-h1: 28px;
-  --fs-h2: 22px;
-  --fs-h3: 20px;
-  --fs-body: 17px;
+  /* --- Font Sizes ---
+     --a11y-scale vaut 1 par défaut ; le panneau d'accessibilité le passe à
+     1.15 ou 1.3 (classes a11y-text-* sur <html>, voir _a11y.scss). */
+  --fs-grand-titre: calc(34px * var(--a11y-scale, 1));
+  --fs-h1: calc(28px * var(--a11y-scale, 1));
+  --fs-h2: calc(22px * var(--a11y-scale, 1));
+  --fs-h3: calc(20px * var(--a11y-scale, 1));
+  --fs-body: calc(17px * var(--a11y-scale, 1));
 
   --fw-normal: 400;
   --fw-semibold: 600;
@@ -806,8 +808,9 @@ h3,
   margin-top: auto;
   transition: 0.3s;
 }
+/* Fond plus foncé au survol : le bleu clair donnait 1,95:1 avec le texte blanc. */
 .btn-approach:hover {
-  background-color: var(--clr-blue-light);
+  background-color: #164a7c;
   transform: translateY(-2px);
 }
 
@@ -836,8 +839,11 @@ h3,
   transition: 0.3s;
 }
 
+/* Icône du menu burger : bleu (6,8:1 sur le fond blanc de la barre). Le
+   jaune #f4d160 ne faisait que 1,5:1, sous les 3:1 exigés pour un
+   composant d'interface (RGAA 3.3). */
 .icon-bar {
-  background: var(--clr-yellow-dark) !important;
+  background: var(--clr-blue-dark) !important;
 }
 
 .btn-nav-arrow:hover {
@@ -930,7 +936,7 @@ h3,
 
 .btn-portfolio:hover {
   background-color: var(--clr-yellow-light);
-  color: var(--clr-blue-light);
+  color: var(--clr-blue-dark); /* le bleu clair faisait 1,6:1 sur ce jaune */
 }
 
 /* --- SLIDES PORTFOLIO (2 CARTES) --- */
@@ -1062,33 +1068,86 @@ h3,
   }
 }
 
+/* CONTRÔLES DU CARROUSEL (pause + puces) */
+.embla__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+  width: 100%;
+  /* Un peu d'espace en bas pour éviter que le point actif ne soit coupé */
+  padding-bottom: 10px;
+}
+
+.embla__autoplay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid var(--clr-blue-dark);
+  border-radius: 50%;
+  background-color: #fff;
+  color: var(--clr-blue-dark);
+  cursor: pointer;
+}
+
+.embla__autoplay[hidden] {
+  display: none;
+}
+
+.embla__autoplay:hover {
+  background-color: var(--clr-gray-light);
+}
+
+.embla__icon-play,
+.embla__autoplay--paused .embla__icon-pause {
+  display: none;
+}
+
+.embla__autoplay--paused .embla__icon-play {
+  display: block;
+}
+
 /* DOTS NAVIGATION */
 .embla__dots {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin-top: 40px;
-  width: 100%;
-
-  /* AJOUT IMPORTANT : Un peu d'espace en bas pour éviter que le point actif ne soit coupé */
-  padding-bottom: 10px;
+  gap: 4px;
 }
 
+/* Zone cliquable de 24×24 px (WCAG 2.5.8) autour d'une pastille de 12 px ;
+   pastille inactive en #767676 (4,5:1 sur blanc, au-dessus des 3:1 exigés
+   pour un composant d'interface — l'ancien #e0e0e0 donnait 1,3:1). */
 .embla__dot {
   appearance: none;
+  position: relative;
   border: none;
-  width: 10px;
-  height: 10px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background-color: #e0e0e0;
+  background-color: transparent;
   cursor: pointer;
   padding: 0;
+}
+
+.embla__dot::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #767676;
   transition: all 0.3s ease;
 }
 
-.embla__dot--selected {
+.embla__dot--selected::before {
   background-color: var(--clr-blue-dark);
-  transform: scale(1.2);
+  transform: scale(1.3);
 }
 
 /* ======================================
@@ -1147,8 +1206,9 @@ h3,
   cursor: pointer;
   transition: 0.3s;
 }
+/* Survol signalé par le fond : l'icône bleu clair tombait à 2:1 sur blanc. */
 .btn-nav-arrow-news:hover {
-  color: var(--clr-blue-light);
+  background-color: var(--clr-gray-light);
 }
 
 /* Slide widths */
@@ -1645,7 +1705,7 @@ h3,
   font-size: 0.9rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--clr-yellow-dark);
+  color: var(--clr-yellow-text); /* #f4d160 sur blanc = 1,49:1 */
 }
 
 .cta-phone-section {
@@ -1923,6 +1983,7 @@ h3,
 /* --- ANIMATION ICONE (+ devient -) --- */
 .faq-icon {
   position: relative;
+  display: block;
   width: 16px;
   height: 16px;
   flex-shrink: 0;
@@ -1962,18 +2023,30 @@ h3,
   color: var(--clr-yellow-dark);
 }
 
-/* --- CONTENU ACCORDÉON (max-height : compatible tous navigateurs mobiles) --- */
+/* --- CONTENU ACCORDÉON ---
+   - grid-template-rows 0fr → 1fr anime la hauteur réelle du contenu : plus
+     de plafond (l'ancien max-height: 600px coupait les réponses longues
+     dès que le texte était agrandi — RGAA 10.4 / 10.12).
+   - visibility: hidden retire la réponse fermée de l'arbre d'accessibilité
+     et du parcours clavier (ses liens étaient atteignables alors qu'ils
+     étaient invisibles). La bascule de visibility est retardée à la
+     fermeture pour laisser l'animation se jouer. */
 .faq-content {
-  overflow: hidden;
-  max-height: 0;
-  transition: max-height 0.35s ease;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
 }
 
 .faq-btn[aria-expanded="true"] + .faq-content {
-  max-height: 600px;
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.35s ease, visibility 0s linear 0s;
 }
 
 .faq-body {
+  min-height: 0;
+  overflow: hidden;
   color: rgba(255, 255, 255, 0.85);
   font-size: 0.95rem;
   line-height: 1.6;
@@ -2376,6 +2449,13 @@ h3,
   ); /* Texte reste noir ou devient blanc selon vos gouts */
 }
 
+/* Filtre actif : repère autre que la couleur (RGAA 3.1). */
+.btn-filter.active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
 /* RESPONSIVE BOUTONS (Mobile : Empilés et pleine largeur) */
 @media (max-width: 768px) {
   .portfolio-filters {
@@ -2469,12 +2549,9 @@ h3,
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(
-    53,
-    122,
-    184,
-    0.9
-  ); /* Bleu PixiCode avec transparence */
+  /* Bleu PixiCode quasi opaque : texte blanc à plus de 6:1 quelle que soit
+     l'image dessous (l'ancien rgba(53,122,184,.9) descendait vers 3:1). */
+  background-color: rgba(29, 93, 155, 0.95);
   opacity: 0;
   transition: opacity 0.3s ease;
 
@@ -2560,12 +2637,8 @@ h3,
   text-transform: uppercase;
   margin: 0;
   padding: 10px 20px;
-  background: rgba(
-    255,
-    255,
-    255,
-    0.2
-  ); /* Petit fond léger sous le titre comme sur l'image */
+  /* Cadre fin plutôt qu'un voile blanc, qui faisait chuter le contraste. */
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 4px;
   transform: translateY(20px);
   transition: transform 0.3s ease 0.1s; /* Petit délai */
@@ -2785,7 +2858,7 @@ h3,
   align-items: center;
   gap: 20px;
   font-size: 0.9rem;
-  color: #888;
+  color: #666; /* 5,7:1 (le #888 faisait 3,5:1) */
   margin-bottom: 20px;
   font-weight: 500;
 }
@@ -2932,6 +3005,9 @@ h3,
 }
 
 .widget-title {
+  /* Police explicite : ces titres sont passés de h4 à h2, et custom.scss
+     applique la police des titres aux h2. */
+  font-family: var(--ff-body);
   font-size: 0.9rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -2992,7 +3068,7 @@ h3,
 
 .widget-list a {
   text-decoration: none;
-  color: #888; /* Gris par défaut */
+  color: #666; /* Gris par défaut — 5,7:1 (le #888 faisait 3,5:1) */
   font-weight: 500;
   font-size: 0.9rem;
   text-transform: uppercase;
@@ -3033,6 +3109,7 @@ h3,
 }
 
 .recent-title {
+  font-family: var(--ff-body);
   font-size: 0.9rem;
   color: var(--clr-black);
   margin: 0 0 5px 0;
@@ -3042,7 +3119,7 @@ h3,
 
 .recent-date {
   font-size: 0.8rem;
-  color: var(--clr-yellow-dark); /* Date en jaune doré */
+  color: var(--clr-yellow-text); /* Jaune doré lisible : 4,9:1 */
   font-weight: 600;
 }
 
@@ -3055,7 +3132,7 @@ h3,
 
 .tag-btn {
   background-color: #72c2f6; /* Bleu clair bouton */
-  color: white;
+  color: #000; /* 10,8:1 — le blanc ne faisait que 1,95:1 */
   padding: 6px 12px;
   border-radius: 4px; /* Coins légèrement arrondis */
   font-size: 0.75rem;
@@ -3067,6 +3144,7 @@ h3,
 
 .tag-btn:hover {
   background-color: var(--clr-blue-dark); /* Bleu foncé au survol */
+  color: #fff;
 }
 
 /* ========================
@@ -3135,7 +3213,7 @@ h3,
   color: var(--clr-white) !important;
 }
 
-.cookie-text h4 {
+.cookie-text h2 {
   font-size: 22px !important;
   color: var(--clr-yellow-light) !important;
 }
@@ -3356,6 +3434,7 @@ h3,
 }
 
 .error-code {
+  display: inline-block;
   font-family: var(--ff-heading);
   font-size: 8rem;
   font-weight: 900;
