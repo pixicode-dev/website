@@ -5,6 +5,7 @@ breadcrumb_label: "Application Mobile"
 description: "Agence Flutter : une seule base de code pour iOS et Android. Packs dès 5 800 € HT, code propriétaire, agréé CII (−20 %). PixiCode, Angoulême & toute la France."
 keywords: "développement application mobile angoulême, agence flutter france, expert ios android charente, création app mobile sur mesure, maintenance application mobile, expert numérique responsable"
 date: 2026-01-25
+url: /services/application-mobile-flutter/
 
 # --- AFFICHAGE PAGE ---
 title_content: "Développement d'application mobile Flutter, iOS & Android sur mesure"
@@ -20,7 +21,7 @@ service_intro:
 
     Notre référence : [Carter Coaching](/portfolio/carter-coaching/), un écosystème SaaS mobile complet livré en production, avec gestion multi-rôles, abonnements Stripe et publication sur les deux stores.
 
-    Votre projet passe aussi par le web ? Voyez nos [offres de création de site internet](/services/site-internet/), pensées avec la même exigence.
+    Votre projet passe aussi par le web ? Voyez nos [offres de création de site internet](/services/site-internet-eco-concu/), pensées avec la même exigence.
   image: "images/app.avif"
 
 # 2. BÉNÉFICES (Expertise & Éthique)
@@ -55,63 +56,31 @@ service_benefits:
 
 # 3. APPROCHE SERVICE
 service_process:
-  title: "DU CONCEPT À LA POCHE DE VOS UTILISATEURS"
+  title: "Du concept à la poche de vos utilisateurs"
   text: |
-    PixiCode ne code pas à l'aveugle. Nous démarrons par une phase UX : prototype interactif cliquable, parcours utilisateurs définis, architecture de navigation validée avant le premier sprint de développement. Cette étape évite les allers-retours coûteux en cours de projet.
-      
-    Le développement se fait par cycles de deux semaines (sprints Agile). Vous testez des versions bêta via TestFlight (iOS) ou Google Play Console (Android) à chaque itération. Vous voyez votre application prendre forme et vous orientez les priorités en temps réel.
-      
-    De la gestion des certificats Apple à la validation Google Play, nous gérons l'intégralité du processus de publication, y compris les règles qui changent plusieurs fois par an. À la livraison, vous recevez le code source complet et les accès aux comptes développeurs. L'application vous appartient, vous êtes libre de la faire évoluer avec nous ou indépendamment.
-      
+    Chaque projet mobile suit les mêmes étapes, du cadrage à la mise en ligne.
+
+    1. **Cadrage du périmètre** : nous définissons ensemble les fonctionnalités, les parcours utilisateurs et l'architecture de navigation avant la première ligne de code. Cette étape fixe le périmètre et évite les allers-retours coûteux en cours de projet.
+    2. **Maquettes** : un prototype cliquable valide l'ergonomie et le design avant que le développement ne commence.
+    3. **Développement par lots** : nous avançons par cycles de deux semaines. À chaque itération, vous testez une version réelle via TestFlight (iOS) et le canal de test interne de Google Play (Android), et vous orientez les priorités.
+    4. **Publication sur les stores** : nous prenons en charge les certificats Apple, la validation Google Play, les fiches des stores et la conformité aux règles des deux plateformes.
+    5. **Suivi et mises à jour** : après la mise en ligne, nous assurons les mises à jour imposées par iOS et Android, le suivi des retours utilisateurs et les correctifs.
+
+    À la livraison, vous recevez le code source complet et les accès aux comptes développeurs : l'application vous appartient, libre à vous de la faire évoluer avec nous ou en autonomie.
+
     Le backend qui alimente votre application (comptes utilisateurs, paiements, données) relève de notre expertise [logiciels métiers & API](/services/api-et-backend/), et son hébergement de notre offre [DevOps & hébergement managé](/services/devops-hebergement/).
   image: "images/image_team.webp"
 
-# 3.5 SECTION PRIX (méthode transparente)
+# 3.5 SECTION PRIX (renvoi vers la page devis)
 extra_section:
-  overline: "COMBIEN ÇA COÛTE ?"
-  title: "Un prix construit sur le temps réel, pas sur votre budget supposé"
+  overline: "TARIFS"
+  title: "Combien coûte une application mobile ?"
   text: |
-    Une application mobile se chiffre à partir du temps de développement prévisible : c'est le périmètre qui fait le prix, pas votre budget supposé. Un MVP ciblé tient en une douzaine de jours et démarre autour de 5 800 € HT, une application métier complète demande 25 à 50 jours selon les fonctionnalités (comptes utilisateurs, paiement, back-office, temps réel).
+    Un MVP ciblé démarre autour de 5 800 € HT et une application métier complète autour de 12 000 € HT, selon les fonctionnalités. Le détail des packs, ce qu'ils incluent et un exemple chiffré sont sur notre page [devis d'application mobile](/devis-application-mobile/). Vous pouvez aussi [estimer votre projet en deux minutes](/devis-en-ligne/).
 
-    Cette transparence vous protège : deux périmètres identiques donnent deux estimations identiques. Pour connaître la vôtre, décrivez votre projet à notre [estimateur en ligne](/devis-en-ligne/), ou consultez notre page [devis application mobile](/devis-application-mobile/) : chaque poste d'un devis y est expliqué, chiffres à l'appui.
-
-# 4. TARIFS (Qualification des Leads)
-pricing:
-  title: "VOTRE PROJET MOBILE"
-  headline: "Des forfaits clairs pour une vision à long terme"
-  items:
-    - title: "Pack Mobile MVP"
-      price: "Dès 5 800€ HT"
-      features:
-        - "App iOS & Android (Flutter)"
-        - "Fonctionnalités essentielles"
-        - "Design épuré & performant"
-        - "Publication sur les Stores incluse"
-        - "Code 100% propriétaire"
-      button_text: "Estimer mon MVP en 2 min"
-      button_link: "/devis-en-ligne/"
-
-    - title: "Pack App Custom"
-      price: "Dès 12 000€ HT"
-      features:
-        - "Design UI/UX personnalisé"
-        - "Intégrations API & Paiements"
-        - "Système de Push & Offline"
-        - "Architecture scalable & sécurisée"
-        - "Optimisation Green IT (INR)"
-      button_text: "Estimer mon app sur mesure"
-      button_link: "/devis-en-ligne/"
-
-    - title: "Maintenance & TMA"
-      price: "Dès 120€ HT /mois"
-      features:
-        - "Mises à jour OS obligatoires"
-        - "Suivi des crashs & Correctifs"
-        - "Monitoring & sauvegardes quotidiennes"
-        - "GTI 1 jour ouvré (4 h en TMA Critique)"
-        - "Hébergement backend sécurisé"
-      button_text: "Sécuriser mon application"
-      button_link: "/contact/?pack=mobile-tma"
+# 4. TARIFS : cartes retirées. Le détail des packs (MVP, App Custom,
+# Maintenance & TMA) vit sur /devis-application-mobile/ pour éviter le
+# doublon. Le renvoi se fait par la section extra_section ci-dessus.
 
 # 4.5 Éligibilité CII (Levier fiscal)
 pricing_notice:
@@ -120,7 +89,7 @@ pricing_notice:
 
 # 5. CTA SERVICE
 service_cta:
-  title: "L'EXPERTISE MOBILE SANS LA COMPLEXITÉ"
+  title: "L'expertise mobile sans la complexité"
   headline: "VOTRE IDÉE MÉRITE UNE EXÉCUTION PARFAITE"
   text: |
     Lancer une application mobile est un défi technique et administratif (règles Apple, fragmentation Android). L'agence PixiCode sécurise votre projet en prenant en charge l'intégralité de la chaîne technique. Concentrez-vous sur vos utilisateurs, nous nous occupons du reste.

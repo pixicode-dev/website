@@ -138,10 +138,16 @@ async function saveImage(url, baseRel, srcExt) {
       .webp({ quality: WEBP_QUALITY })
       .toBuffer();
     const rel = `${baseRel}.webp`;
-    log("WEBP", `${rel} (${Math.round(source.length / 1024)} Ko → ${Math.round(webp.length / 1024)} Ko)`);
+    log(
+      "WEBP",
+      `${rel} (${Math.round(source.length / 1024)} Ko → ${Math.round(webp.length / 1024)} Ko)`,
+    );
     return { rel, url: await writeStatic(rel, webp), source };
   } catch (e) {
-    log("WARN", `Conversion WebP impossible pour ${url} : ${e.message} — original conservé`);
+    log(
+      "WARN",
+      `Conversion WebP impossible pour ${url} : ${e.message} — original conservé`,
+    );
     const rel = `${baseRel}${ext || ".jpg"}`;
     return { rel, url: await writeStatic(rel, source), source };
   }
@@ -351,7 +357,7 @@ async function syncEntries() {
         .map((s) => `/${sectionUrl}/${s}/`);
       const description = entry.description || "";
       const body = (entry.content || "").trim();
-      const date = entry.publishedAt || entry.createdAt;
+      const date = entry.date_publication || entry.createdAt;
       const lastmod = entry.updatedAt;
       const external_link = entry.external_link;
       const keywords = entry.keywords || "";
@@ -382,7 +388,10 @@ async function syncEntries() {
         cover = saved.url;
 
         // Copie JPEG pour les aperçus de partage (og:image), cf. saveOgJpeg.
-        const og = await saveOgJpeg(saved.source, `uploads/${TYPE}/${slug}-cover-og`);
+        const og = await saveOgJpeg(
+          saved.source,
+          `uploads/${TYPE}/${slug}-cover-og`,
+        );
         if (og) {
           expectedMedia.add(og.rel);
           og_image = og.url;
@@ -418,7 +427,11 @@ async function syncEntries() {
             ? img.url
             : `${STRAPI_URL}${img.url}`;
           const ext = path.extname(img.url) || ".jpg";
-          const saved = await saveImage(src, `uploads/${TYPE}/${slug}/${i}`, ext);
+          const saved = await saveImage(
+            src,
+            `uploads/${TYPE}/${slug}/${i}`,
+            ext,
+          );
           expectedMedia.add(saved.rel);
           project_images.push(saved.url);
         }

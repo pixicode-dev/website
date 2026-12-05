@@ -85,7 +85,7 @@ faq:
         un échange de cadrage, gratuit et sans engagement.
     - question: "iOS et Android coûtent-ils deux fois plus cher ?"
       answer: >-
-        Pas chez nous. [Flutter](/services/application-mobile/) compile une base
+        Pas chez nous. [Flutter](/services/application-mobile-flutter/) compile une base
         de code unique en applications natives iOS et Android : vous couvrez les
         deux plateformes sans doubler le budget de développement, et la
         maintenance reste unique.

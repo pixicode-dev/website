@@ -66,7 +66,7 @@ approach:
       description: "Chaque projet commence par comprendre vos process, pas par choisir un template. Nous concevons des architectures qui s'adaptent à votre métier, jamais l'inverse. Ce que nous livrons ne ressemble à aucun autre site ou logiciel, parce qu'aucun autre client n'a exactement votre contexte."
       icon: "images/icone_screen.svg"
       link_text: "Découvrir nos solutions"
-      url: "/services/application-mobile/"
+      url: "/services/application-mobile-flutter/"
 
     - title: "Souveraineté & Propriété"
       description: "Le code livré vous appartient intégralement. Le domaine est enregistré à votre nom. Les accès serveurs vous sont transmis à la livraison. Vous pouvez partir avec votre code demain et travailler avec quelqu'un d'autre : c'est votre droit, et nous le construisons dès le départ."

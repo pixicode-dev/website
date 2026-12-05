@@ -16,7 +16,7 @@ sections:
     text: |
       PixiCode est installée au Technoparc Krysalide, 70 rue Jean Doucet à Saint-Michel, aux portes d'Angoulême. Quand vous travaillez avec nous, vous rencontrez les personnes qui écrivent votre code. Le cadrage se fait autour d'une table, la formation à votre outil aussi, et si quelque chose coince après la mise en ligne, nous sommes à dix minutes, pas à l'autre bout d'un ticket de support.
 
-      Notre métier couvre toute la chaîne : [création de site internet](/services/site-internet/) éco-conçu, [application mobile](/services/application-mobile/) iOS et Android, [logiciel métier et API](/services/api-et-backend/), et [hébergement infogéré](/services/devops-hebergement/) avec supervision continue.
+      Notre métier couvre toute la chaîne : [création de site internet](/services/site-internet-eco-concu/) éco-conçu, [application mobile](/services/application-mobile-flutter/) iOS et Android, [logiciel métier et API](/services/api-et-backend/), et [hébergement infogéré](/services/devops-hebergement/) avec supervision continue.
     image: "images/image_pc.webp"
 
   - overline: "NOS PREUVES"

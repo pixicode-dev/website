@@ -83,7 +83,7 @@ Les vérifications de restitution de contenus ont été réalisées avec les com
 7. Devis en ligne, étape 2 (détails du projet)
 8. Devis en ligne, étape 3 (coordonnées)
 9. Devis en ligne, résultat de l'estimation
-10. Création de site web : [https://pixicode.dev/services/site-internet/](https://pixicode.dev/services/site-internet/)
+10. Création de site web : [https://pixicode.dev/services/site-internet-eco-concu/](https://pixicode.dev/services/site-internet-eco-concu/)
 11. Blog : [https://pixicode.dev/blog/](https://pixicode.dev/blog/)
 12. Article de blog : [À COMPLÉTER : URL de l'article audité]
 13. Portfolio : [https://pixicode.dev/portfolio/](https://pixicode.dev/portfolio/)

@@ -5,6 +5,7 @@ breadcrumb_label: "Site Internet"
 description: "Nos offres de création de site internet éco-conçu : dès 900 € HT, sans abonnement, code propriétaire, agréé CII. Hugo + Strapi, rapide et sécurisé."
 keywords: "création site web angoulême, agence web charente, site internet éco-conçu, expert hugo strapi, site web sans abonnement, refonte site internet professionnel"
 date: 2026-01-25
+url: /services/site-internet-eco-concu/
 
 # --- AFFICHAGE PAGE ---
 title_content: "Création de site web sur mesure & éco-conçu, à Angoulême et partout en France"
@@ -20,7 +21,7 @@ service_intro:
       
     Chez PixiCode, nous travaillons autrement. Chaque site est construit sur une architecture JAMstack : Hugo pour la génération statique, Strapi pour la gestion de contenu. Les pages sont pré-calculées avant que le visiteur arrive. Résultat : chargement quasi instantané, aucune base de données exposée sur le web, empreinte énergétique réduite. Et à la livraison, le code vous appartient intégralement.
 
-    Votre projet est plutôt une application ? Découvrez notre [offre de développement mobile Flutter](/services/application-mobile/), construite sur les mêmes principes.
+    Votre projet est plutôt une application ? Découvrez notre [offre de développement mobile Flutter](/services/application-mobile-flutter/), construite sur les mêmes principes.
   image: "images/web.webp"
 
 # 2. BÉNÉFICES (Expertise & Impact)
@@ -50,13 +51,17 @@ service_benefits:
 
 # 3. APPROCHE SERVICE
 service_process:
-  title: "NOTRE MÉTHODE"
+  title: "Notre méthode, du cadrage à la mise en ligne"
   text: |
-    Chaque projet site web démarre par un cadrage, pas par une maquette. Nous analysons vos objectifs, vos cibles et vos contraintes techniques avant de définir une architecture et une arborescence optimisées pour le SEO.
+    Chaque projet suit les mêmes étapes, dans le même ordre. Tout commence par un **cadrage**, pas par une maquette : nous analysons vos objectifs, vos cibles et vos contraintes techniques, puis nous définissons une architecture et une arborescence optimisées pour le SEO.
       
-    Nous travaillons en partenariat avec Evokea Studio pour les projets qui nécessitent un design sur mesure : ils conçoivent l'identité visuelle et les maquettes, nous assurons l'ingénierie et le développement. Un interlocuteur unique, un livrable complet.
+    Vient ensuite la **maquette**. Pour les projets qui demandent un design sur mesure, nous travaillons avec notre partenaire Evokea Studio : il conçoit l'identité visuelle et les écrans, que nous validons ensemble avant d'écrire la moindre ligne de code.
+
+    Nous passons alors à l'**intégration** du site sous Hugo, puis à la **recette** : vous testez chaque page sur un environnement de préproduction et nous corrigeons jusqu'à validation complète. La **mise en ligne** n'intervient qu'une fois le site relu et approuvé.
       
-    À la livraison, vous recevez le code source, les accès serveurs et une formation à l'administration du contenu. Rien n'est verrouillé
+    Reste la **formation à Strapi** : vous apprenez à publier et à modifier vos contenus en toute autonomie, sans jamais toucher au code. À la livraison, vous recevez le code source et les accès serveurs. Rien n'est verrouillé, et les délais sont fixés dès le cadrage, selon la formule et la rapidité de validation de vos contenus.
+
+    Nous accompagnons les entreprises et les associations de Charente et de Nouvelle-Aquitaine : découvrez nos pages dédiées à [Cognac](/creation-site-internet-cognac/), à [Bordeaux](/creation-site-internet-bordeaux/) et aux [communes et collectivités](/collectivites/).
   image: "images/image_team.webp"
 
 # 4. TARIFS (Positionnement Agence)
@@ -114,7 +119,7 @@ extra_section:
 
 # 5. CTA SERVICE
 service_cta:
-  title: "BESOIN D'UNE SOLUTION COMPLEXE ?"
+  title: "Besoin d'une solution complexe ?"
   headline: "ESPACE MEMBRE, CONFIGURATEUR OU APPLICATION WEB ?"
   text: "Votre projet dépasse les cadres classiques ? L'agence PixiCode réalise des développements spécifiques (API, applications web, outils SaaS). Nous analysons votre cahier des charges pour concevoir une architecture logicielle robuste et évolutive."
   image: "images/collaborate.webp"

@@ -15,3 +15,10 @@ RewriteRule ^(.*)$ https://pixicode.dev/$1/ [R=301,L]
 Redirect 301 /portfolio/carter-coaching-app/ https://pixicode.dev/portfolio/carter-coaching/
 Redirect 301 /blog/faux-sites-and-faux-mails/ https://pixicode.dev/blog/phishing-and-ingenierie-sociale-comprendre-la-mecanique-pour-ne-plus-se-faire-pieger/
 Redirect 301 /blog/nom-de-domaine-tout-ce-que-vous-devez-savoir-avant-de-lancer-votre-site/ https://pixicode.dev/blog/noms-de-domaine-le-guide-strategique-pour-ne-pas-se-faire-pieger/
+
+RedirectMatch 301 ^/services/application-mobile/?(index\.html)?$ /services/application-mobile-flutter/
+RedirectMatch 301 ^/services/site-internet/?(index\.html)?$ /services/site-internet-eco-concu/
+
+# Page 404 habillée (menu, liens) au lieu de la page d'erreur par défaut
+# du serveur. Chemin local => le code de réponse reste 404.
+ErrorDocument 404 /404.html

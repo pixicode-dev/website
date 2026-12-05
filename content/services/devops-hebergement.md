@@ -58,7 +58,7 @@ service_process:
       
     À la livraison, l'infrastructure est documentée et les accès vous appartiennent. Vous pouvez la reprendre en interne, la confier à un autre prestataire ou continuer avec nous en TMA. Vous gardez les clés. Ce qu'un contrat de maintenance sérieux doit vous garantir, nous l'avons détaillé pour la [TMA WordPress](/blog/tma-word-press-ce-qu-une-agence-serieuse-doit-vous-garantir/) comme pour la [TMA applicative](/blog/tma-applicative-java-flutter-garanties/) de vos logiciels Java, Flutter ou .NET.
       
-    Cette expertise héberge aussi les [sites web éco-conçus](/services/site-internet/) et les backends des [applications mobiles](/services/application-mobile/) que nous développons : un seul interlocuteur, du code à la production.
+    Cette expertise héberge aussi les [sites web éco-conçus](/services/site-internet-eco-concu/) et les backends des [applications mobiles](/services/application-mobile-flutter/) que nous développons : un seul interlocuteur, du code à la production.
   image: "images/image_team.webp"
 
 # 3.5 SECTION PACKS STATIQUES (grille détaillée)
@@ -164,7 +164,7 @@ faq:
         Code)** et les accès vous appartiennent. Vous pouvez à tout moment la
         reprendre en interne ou la confier à un autre prestataire, selon le
         même principe de souveraineté que pour le code de nos
-        [sites](/services/site-internet/) et [logiciels](/services/api-et-backend/).
+        [sites](/services/site-internet-eco-concu/) et [logiciels](/services/api-et-backend/).
 
 cta_block:
   title: "Infrastructure & DevOps : performance, sécurité et impact durable. Gardez les clés de votre environnement."

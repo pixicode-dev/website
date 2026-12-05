@@ -50,7 +50,7 @@ Ensuite, une page par gabarit (une seule : chaque critère s'évalue sur l'ensem
 | 7 | Devis : étape 2 (détails) | `/devis-en-ligne/` après choix d'un type | Choix en boutons bascule, champ « précisez », erreurs. |
 | 8 | Devis : étape 3 (coordonnées) | `/devis-en-ligne/` étape 3 | Champs personnels (autocomplete), consentement, erreurs. |
 | 9 | Devis : résultat | `/devis-en-ligne/` après envoi | Restitution du résultat, gestion du focus. |
-| 10 | Création de site web | `/services/site-internet/` | Gabarit service : tarifs, FAQ en accordéon. |
+| 10 | Création de site web | `/services/site-internet-eco-concu/` | Gabarit service : tarifs, FAQ en accordéon. |
 | 11 | Blog | `/blog/` | Liste, recherche, filtres, pagination en JavaScript. |
 | 12 | Un article | à choisir | Gabarit article : en prendre un avec images, listes, tableau et liens dans le texte (contenu saisi dans Strapi). |
 | 13 | Portfolio | `/portfolio/` | Filtres (boutons bascule), cartes avec contenu au survol et au focus. |

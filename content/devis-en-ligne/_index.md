@@ -36,11 +36,11 @@ types_lead: "Site, application, logiciel ou hébergement : l'estimateur s'adapte
 types:
   - title: "Devis site internet"
     text: "Site vitrine, site avec blog ou site sur mesure : un chiffrage adapté au nombre de pages, aux fonctionnalités et à votre autonomie de gestion du contenu."
-    link: "/services/site-internet/"
+    link: "/services/site-internet-eco-concu/"
     link_label: "Création de site web"
   - title: "Devis application mobile"
     text: "Application iOS et Android développée en Flutter. L'estimation s'appuie sur le nombre d'écrans et les fonctionnalités attendues (paiement, notifications, mode hors-ligne)."
-    link: "/services/application-mobile/"
+    link: "/services/application-mobile-flutter/"
     link_label: "Application mobile Flutter"
   - title: "Devis logiciel métier & API"
     text: "ERP, CRM, backend ou automatisation sur mesure : un outil taillé pour vos process. Chiffrage basé sur le périmètre fonctionnel décrit."

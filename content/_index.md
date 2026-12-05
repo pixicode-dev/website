@@ -31,13 +31,13 @@ approach:
       description: "Nous concevons des sites et web apps sur architecture JAMstack (Hugo + Strapi). Chaque page est pré-calculée avant votre arrivée : pas de base de données exposée, chargement quasi instantané, empreinte énergétique réduite. Vous hébergez, vous possédez."
       icon: "images/site_icone.svg"
       link_text: "Créer un site web éco-conçu"
-      url: "/services/site-internet/"
+      url: "/services/site-internet-eco-concu/"
 
     - title: "Applications Mobiles"
       description: "Un seul codebase pour iOS et Android grâce à Flutter. Des performances identiques au natif, une seule base à maintenir, des coûts divisés par deux sur le long terme."
       icon: "images/mobile_icone.svg"
       link_text: "Créer une application mobile Flutter"
-      url: "/services/application-mobile/"
+      url: "/services/application-mobile-flutter/"
 
     - title: "Logiciels Métiers & API"
       description: "Vos process métiers méritent un outil construit pour eux, pas l'inverse. Nous concevons des ERP, CRM et API sur mesure en Java, C# et Python, capables de s'intégrer à votre écosystème existant sans le fragiliser."

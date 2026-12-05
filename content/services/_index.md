@@ -21,13 +21,13 @@ services_list:
       description: "L'agence conçoit des sites et Web Apps avec l'architecture Jamstack (Hugo, Strapi). Résultat : une vitesse de chargement instantanée, une sécurité maximale et une empreinte carbone divisée par trois. Zéro abonnement, 100% performance."
       icon: "images/site_icone.svg"
       link_text: "Créer mon site web éco-conçu"
-      link_url: "/services/site-internet/"
+      link_url: "/services/site-internet-eco-concu/"
 
     - title: "Applications Mobiles (Flutter)"
       description: "Dominez iOS et Android avec une base de code unique. Grâce à Flutter, notre agence développe des applications fluides et intuitives, réduisant vos coûts de maintenance tout en offrant une expérience utilisateur native haut de gamme."
       icon: "images/mobile_icone.svg"
       link_text: "Lancer mon application mobile Flutter"
-      link_url: "/services/application-mobile/"
+      link_url: "/services/application-mobile-flutter/"
 
     - title: "Logiciels Métiers & API"
       description: "Digitalisez vos processus avec des outils ERP, CRM ou des API sur mesure. Nous bâtissons des backends robustes et scalables (Node.js, C#, Java) capables de traiter vos flux de données critiques en toute sécurité."
